@@ -10,7 +10,7 @@ This repository contains my solutions for Advent of Code 2026 in 8-bit Pascal, r
 | ![Day 7](images/day07.png) | ![Day 8](images/day08.png) | ![Day 9](images/day09.png) |
 | [Day 7: Lava Flows](day07.pas) | [Day 8: Word Pass](day08.pas) | [Day 9: Peaceful Parlor](day09.pas) |
 | ![Day 10](images/day10.png) | ![Day 11](images/day11.png) | ![Day 12](images/day12.png) |
-| Day 10: Icy Expanse ([part 1](day10p1.pas), [part 2](day10p2.pas)) | [Day 11: Sprawling Warehouse](day11.pas) | [Day 12: Unfathomable Workshop](day12.pas) |
+| Day 10: Icy Expanse (parts [1](day10p1.pas) & [2](day10p2.pas)) | [Day 11: Sprawling Warehouse](day11.pas) | [Day 12: Unfathomable Workshop](day12.pas) |
 
 ## Building and running
 
