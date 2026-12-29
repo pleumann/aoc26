@@ -143,7 +143,7 @@ begin
   GotoXY(3, 24);
   Write('Part 1:    0    Part 2:    0');
 
-  Load('../day03.txt');
+  Load('day03.txt');
 
   Pixels;
   Solve(1);

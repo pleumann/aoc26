@@ -401,7 +401,7 @@ begin
   GotoXY(1, 3); Write('Part 1: n/a');
   GotoXY(1, 4); Write('Part 2: n/a');
 
-  Load('../day09.txt');
+  Load('day09.txt');
   DrawMap(GivenColor);
 
   GotoXY(1, 6); Write(Size - 2:5, ' size');

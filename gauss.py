@@ -13,7 +13,7 @@ Exact arithmetic with fractions, sparse Gauss-Jordan elimination.
 Writes one line "x,y" (or "not determined" / "contradiction") to the
 output file and prints it.
 
-Usage: python3 day07.py [day07.sys [day07.res]]
+Usage: python3 gauss.py [day07.sys [day07.res]]
 """
 
 import sys

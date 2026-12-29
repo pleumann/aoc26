@@ -5,7 +5,7 @@ program Movie;
   so that the recording is easy to cut. A key cuts the current part short,
   while loading only SPACE does.
 
-  Needs intro.scr, intro.l2 and credits.txt next to movie.run. }
+  Needs intro.scr, intro.l2 and credits.txt in the .run directory. }
 
 { layer2.pas replaces TextColor, ClrScr etc., so it comes last        }
 {$i layer0.pas}

@@ -6,12 +6,15 @@ Sources: github.com/pleumann/aoc26
 1. Copy the folder "aoc26" to your SD
    card, wherever you like.
 
-2. Put your own puzzle inputs into it,
-   next to this file. They must be
-   named day01.txt to day12.txt. They
-   are not included, because puzzle
-   inputs must not be redistributed.
-   Get yours at adventofcode.com.
+2. Each program needs your puzzle input
+   in its own directory, for instance
+   day01.run/day01.txt. Day 10 needs
+   day10.txt in day10p1.run and in
+   day10p2.run. If you have used
+   build.sh with your inputs, they are
+   already there. Otherwise it is best
+   to copy them on your PC or Mac. Get
+   yours at adventofcode.com.
 
 3. In the Browser, open the folder and
    press Enter on one of these:
@@ -28,9 +31,10 @@ Sources: github.com/pleumann/aoc26
              three AY chips
 
 Day 7 part 2 needs a Next with a Pi
-Zero and Python 3 on it. Run setup.bas
-first, it sends the solver day07.py to
-the Pi. Without a Pi, you still get
+Zero and Python 3 on it. Run setup.run
+first, it sends the solver gauss.py to
+the Pi. Do that again after each power
+cycle. Without a Pi, you still get
 part 1.
 
 The programs were only tested with one

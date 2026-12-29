@@ -104,7 +104,7 @@ begin
 
   Time := Frames;
 
-  OpenInput(T, '../day04.txt');
+  OpenInput(T, 'day04.txt');
 
   GotoXY(4, 24);
   Write('Part 1: ');

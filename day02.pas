@@ -96,7 +96,7 @@ begin
   Rect(30, 54, 224, 148, False);
   //Rect(142, 44, 142 + 98, 44 + 104, False);
 
-  OpenInput(T, '../day02.txt');
+  OpenInput(T, 'day02.txt');
 
   Pos := 0;
   Dist := 0;

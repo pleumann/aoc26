@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """Puts the Christmas carols under the finished movie.
 
-Usage: python3 filmmusik.py <movie.mp4> <songs> <songs2> [<songs3>] <new movie.mp4>
+Usage: python3 filmmusik.py <movie.mp4> <songs> [<songs> ...] <new movie.mp4>
 (needs ffmpeg)
 
-<songs> and <songs2> are recordings of carols.pas (keys 1 and 2) or carols.m4a
-and carols2.m4a from music.py. The songs in them are found by the pauses, the
-days in the movie by the chapters. With <songs3> (key 3, carols3) the credits
-get the punk version. The picture is copied unchanged.
+<songs> is a recording of carols.pas or carols.m4a from music.py. It can also be
+split into several files, as long as all songs are in the usual order. The songs
+are found by the pauses, the days in the movie by the chapters. The picture is
+copied unchanged.
 """
-import re, subprocess, sys
-from music import ORDER, ORDER2, ORDER3
+import math, re, subprocess, sys
+from music import ORDER
 
 # From day, to day (13 = credits), songs. Short days get the snowstorm.
 PLAN = [
@@ -22,23 +22,21 @@ PLAN = [
     (10, 10, ['wish', 'tannenbaum', 'greensleeves', 'wenceslas', 'stille', 'rest']),
     (11, 11, ['sturm']),
     (12, 12, ['froehliche', 'bleak']),
-    (13, 13, ['auld']),
+    (13, 13, ['punk']),
 ]
 LEVEL = -21         # average volume of the songs in dB
 STORM = -30         # and that of the storm
 PUNK = -18.5        # this makes the calm beginning as loud as the other songs
 
 film, *carols, target = sys.argv[1:]
-if len(carols) == 3:
-    PLAN[-1] = (13, 13, ['punk'])
 
 def report(*args):
     p = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', *args, '-f', 'null', '-'],
                        capture_output=True, text=True, check=True)
     return p.stderr
 
-def find(source, order):
-    """Song -> (begin, end): pauses from 1 second, below 30 seconds it is no song"""
+def find(source):
+    """List of (begin, end): pauses from 1 second, below 30 seconds it is no song"""
     log = report('-i', source, '-vn', '-af', 'silencedetect=noise=-50dB:d=1')
     short = report('-i', source, '-vn', '-af', 'silencedetect=noise=-70dB:d=0.05')
     short = [float(x) for x in re.findall(r'silence_end: ([\d.]+)', short)]
@@ -53,24 +51,29 @@ def find(source, order):
             # if there is a click when the player starts, begin after the click
             click = [x for x in short if a + 0.05 < x < a + 0.5]
             songs.append((max(click) - 0.01 if click else max(a - 0.05, 0), b + 0.3))
-    if len(songs) != len(order):
-        sys.exit('%s: %d songs found, %d expected: %s' % (source, len(songs), len(order), songs))
-    return dict(zip(order, songs))
+    return songs
 
 def mean(source, a, b):
     log = report('-ss', str(a), '-t', str(b - a), '-i', source, '-vn', '-af', 'volumedetect')
     return float(re.search(r'mean_volume: (-?[\d.]+)', log)[1])
 
 songs = {}          # song -> (number of the recording, gain, begin, end)
-for k, (source, order) in enumerate(zip(carols, (ORDER, ORDER2, ORDER3)), 1):
-    found = find(source, order)
-    storm = found.pop('sturm', None)
-    if storm:
-        songs['sturm'] = k, STORM - mean(source, *storm), *storm
-    spans = list(found.values())
-    gain = (PUNK if 'punk' in found else LEVEL) - mean(source, spans[0][0], spans[-1][1])
-    for name, span in found.items():
-        songs[name] = k, gain, *span
+spans = [(k, source, *span) for k, source in enumerate(carols, 1) for span in find(source)]
+if len(spans) != len(ORDER):
+    sys.exit('%d songs found, %d expected: %s' % (len(spans), len(ORDER), spans))
+spans = dict(zip(ORDER, spans))
+means = {name: mean(*span[1:]) for name, span in spans.items()}
+for name, (k, source, a, b) in spans.items():
+    if name == 'sturm':
+        gain = STORM - means[name]
+    elif name == 'punk':
+        gain = PUNK - means[name]
+    else:           # the same for all songs of a recording
+        same = [n for n in spans if spans[n][0] == k and n not in ('sturm', 'punk')]
+        length = sum(spans[n][3] - spans[n][2] for n in same)
+        power = sum((spans[n][3] - spans[n][2]) * 10 ** (means[n] / 10) for n in same)
+        gain = LEVEL - 10 * math.log10(power / length)
+    songs[name] = k, gain, a, b
 
 p = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'chapter=start_time,end_time',
                     '-of', 'csv=p=0', film], capture_output=True, text=True, check=True)

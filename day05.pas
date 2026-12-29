@@ -314,7 +314,7 @@ begin
 
   Time := Frames;
 
-  Load('../day05.txt');
+  Load('day05.txt');
   DrawKeypad;
 
   Bfs;

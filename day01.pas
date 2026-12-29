@@ -54,7 +54,7 @@ begin
     Write(I * 100, (I * 100) + 99:29);
   end;
 
-  OpenInput(T, '../day01.txt');
+  OpenInput(T, 'day01.txt');
 
   while not Eof(T) do
   begin

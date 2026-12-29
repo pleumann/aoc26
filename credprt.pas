@@ -12,7 +12,7 @@
   they are: the text moves through a fixed color gradient. }
 
 const
-  CreditsFile = '../credits.txt';
+  CreditsFile = 'credits.txt';
 
   MaxWide = 0;         { 0 = all narrow, 16 = short lines wide }
   FramesPerRow = 2;    { 1 = 50 pixel rows per second, 2 = 25, ... }

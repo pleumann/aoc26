@@ -27,13 +27,10 @@ const
   ArgAt      = -1;   { Arg3 of an at rule }
   ArgBetween = -2;   { Arg3 of a between rule }    { highest index in Locations (778 rules) }
 
-{$ifdef SYS_ZXNEXT}
-  InputFile = '../day07.txt';
-  SystemFile = 'day07.sys';   { on the Pi, where .pisend puts files, too }
-  Solver = 'python3 day07.py day07.sys day07.res';
-{$else}
   InputFile = 'day07.txt';
-  SystemFile = 'day07.sys';
+  SystemFile = 'day07.sys';   { on the Pi, where .pisend puts files, too }
+{$ifdef SYS_ZXNEXT}
+  Solver = 'python3 gauss.py day07.sys day07.res';
 {$endif}
 
 type
@@ -466,7 +463,7 @@ end;
 {$a+}
 
 { ---------------------------------------------------------------------- }
-{ Writes the rules as a linear system for day07.py.   One unknown per ID  }
+{ Writes the rules as a linear system for gauss.py.   One unknown per ID  }
 { (its number from IdOf), one equation per rule, solved separately for   }
 { X and Y with the same coefficients:                                    }
 {   at:      A          = x          | y                                 }

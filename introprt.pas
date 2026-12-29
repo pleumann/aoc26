@@ -9,8 +9,8 @@
   intro_l2.py). Layer 2 is on top of the normal screen while doing so. }
 
 const
-  PictureFile = '../intro.scr';
-  PictureFile2 = '../intro.l2';
+  PictureFile = 'intro.scr';
+  PictureFile2 = 'intro.l2';
   TapeName = 'AoC 2026  ';             { exactly 10 characters }
 
 type

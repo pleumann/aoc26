@@ -70,7 +70,7 @@ const
   MapTop = 88;          { Drawing area below the table: }
   MapHeight = 104;      { pixel rows 88 to 191 }
 
-  InputFile = '../day10.txt';
+  InputFile = 'day10.txt';
 
 type
   TWindow = array[0..8191] of Byte;

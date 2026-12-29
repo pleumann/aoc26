@@ -1,8 +1,7 @@
 program Carols;
 
-{ Plays ../carols.reg, carols2.reg or carols3.reg (made by music.py) on the
-  three AY chips of the Next. Reads from the card while playing, one block
-  every three frames. }
+{ Plays carols.reg (made by music.py) on the three AY chips of the Next.
+  Reads from the card while playing, one block every three frames. }
 
 const
   AySelect = $FFFD;            { Select chip or register }
@@ -21,7 +20,6 @@ var
   Block: array[0..127] of Byte;
   Old: Byte;
   Song: Integer;
-  Key: Char;
 
 { Writes the 3 * 11 registers of a frame, starting at Block[P] }
 procedure PlayFrame(P: Integer);
@@ -40,10 +38,20 @@ begin
   end;
 end;
 
-procedure PlaySong;
+procedure Silence;
+begin
+  FillChar(Block, 128, 0);
+  PlayFrame(0);
+end;
+
+{ Plays all songs. SPACE stops, any other key skips to the next song. }
+procedure PlaySongs;
 var
   I: Integer;
+  Skip: Boolean;
 begin
+  Song := 0;
+  Skip := False;
   while not Eof(F) do
   begin
     BlockRead(F, Block, 1);
@@ -51,16 +59,21 @@ begin
     begin
       Song := Block[126];
       WriteLn(Titles[Song]);
+      Skip := False;
     end;
-    for I := 0 to 2 do
+    if not Skip then
     begin
-      Inline($76);                     { HALT: 50 frames per second }
-      PlayFrame(42 * I);
-    end;
-    if KeyPressed then
-    begin
-      ReadKey;
-      Exit;
+      for I := 0 to 2 do
+      begin
+        Inline($76);                   { HALT: 50 frames per second }
+        PlayFrame(42 * I);
+      end;
+      if KeyPressed then
+      begin
+        if ReadKey = ' ' then Exit;
+        Silence;
+        Skip := True;
+      end;
     end;
   end;
 end;
@@ -72,26 +85,16 @@ begin
 
   ClrScr;
   WriteLn('Christmas carols on three AYs');
-  WriteLn('Press 1, 2 or 3 for the file.');
-  repeat
-    Key := ReadKey;
-  until (Key >= '1') and (Key <= '3');
-  WriteLn('Any key stops.');
+  WriteLn('SPACE stops, any other key');
+  WriteLn('skips to the next song.');
   WriteLn;
 
-  if Key = '1' then
-    Assign(F, '../carols.reg')
-  else if Key = '2' then
-    Assign(F, '../carols2.reg')
-  else
-    Assign(F, '../carols3.reg');
+  Assign(F, 'carols.reg');
   Reset(F);
-  Song := 0;
-  PlaySong;
+  PlaySongs;
   Close(F);
 
-  FillChar(Block, 128, 0);             { Silence }
-  PlayFrame(0);
+  Silence;
   SetNextReg(8, Old);
 
   WriteLn;

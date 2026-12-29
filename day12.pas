@@ -861,7 +861,7 @@ begin
   StartTime := Frames;
 
   { No parameters on the Next: the puzzle input and level }
-  InputName := '../day12.txt';
+  InputName := 'day12.txt';
   L := 9;
   Load;
   GotoXY(1, 3);

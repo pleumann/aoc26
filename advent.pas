@@ -64,9 +64,9 @@ begin
   WriteLn;
 end;
 
-(* Opens a puzzle input for reading. The inputs live next to the .run
-   directories, so Name is something like '../day04.txt'. If the file is
-   missing, says so and ends the program. *)
+(* Opens a puzzle input for reading. build.sh puts it into the .run
+   directory of the program, so no path is needed. If the file is missing, says
+   so and ends the program. *)
 procedure OpenInput(var T: Text; Name: String);
 begin
   Assign(T, Name);
@@ -80,7 +80,7 @@ begin
     WriteLn('Cannot open ', Name);
     WriteLn;
     WriteLn('Please put your puzzle input');
-    WriteLn('there and start again.');
+    WriteLn('into the .run directory.');
     ReadKey;
     Halt;
   end;

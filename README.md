@@ -18,9 +18,9 @@ The ```build.sh``` script will do all the work for you. It generates a file `aoc
 
 Besides `pasta80`, the script needs `python3` and `zip`.
 
-I did not put my input files into the repository because Eric Wastl, the creator of Advent of Code, does not like that. So you need to use your inputs. They have to be copied to the `aoc26` folder and be called `day01.txt`, `day02.txt` and so on. I only tested the programs with my own inputs. Others might exceed some array sizes or the available memory.
+I did not put my input files into the repository because Eric Wastl, the creator of Advent of Code, does not like that. So you need to use your inputs. Put them into the `inputs` folder before running `build.sh`, then they become part of the `.zip` file. They have to be called `day01.txt`, `day02.txt` and so on. Without `build.sh`, copy each one into the `.run` directory of its day (`day10.txt` into both). I only tested the programs with my own inputs. Others might exceed some array sizes or the available memory.
 
-You need to run `setup.bas` once before running day 7. It installs a necessary file on the Pi Zero's SD card.
+You need to run `setup.run` once before running day 7, and again after each power cycle. It installs a necessary file on the Pi Zero "accelerator".
 
 In addition to the solutions, there are two programs `movie.run` and `carols.run` that generate the intro, the daily titles, the credits and the AY music. The output of all these programs was cut to the single movie file that you can find on [YouTube](https://youtu.be/uALQQ1176uk).
 
@@ -30,4 +30,4 @@ With the exceptions mentioned in the [credits](credits.txt), the puzzle solution
 
 I relied on Claude Code Opus 5.5 (later 5.6) to write parts of the code, examine the input files, or simply run some quick experiments. Claude did, in particular, write most of the visualizations, often following my directions ("Can we show this value here and have an arrow pointing there?"), but sometimes also suggesting his ideas. He did contribute the music practically on his own, except incorporating my wishes. So, he organized free ABC notation files or notes from Wikipedia and converted them to AY music. Claude also cut the final video without me ever opening a video editing program.
 
-Overall, it was a super-nice experience. It does feel a bit less of an achievement on the AoC side, even though I consider most of the actual puzzle solutions still mine. But all the rest was just so much fun to do. We tossed ideas around, tried stuff, sometimes we even giggled. It was like pair-programming this with a (very clever, admittedly) buddy. And I think the end result is quite cool.
+Overall, it was a super-nice experience. It does feel a bit less of an achievement on the AoC side compared to [2022](https://github.com/pleumann/aoc22), even though I consider most of the actual puzzle solutions still mine. But all the rest was just so much fun to do. We tossed ideas around, tried stuff, sometimes we even giggled. It was like pair-programming this with a (very clever, admittedly) buddy. And I think the end result is quite cool.

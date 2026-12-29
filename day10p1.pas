@@ -254,7 +254,7 @@ begin
   GotoXY(1, 3); Write('Part 1: n/a');
   GotoXY(1, 5); Write('Map Size  Robots   Sum Passes');
 
-  ProcessFile('../day10.txt');
+  ProcessFile('day10.txt');
 
   GotoXY(9, 3); Write(Product:0:0);
 

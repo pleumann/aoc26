@@ -190,7 +190,7 @@ begin
   Title('AoC 2026.08');
   StartTime := Frames;
   CharWidth(TopW);   { from here on characters 7 pixels wide: 36 per line }
-  OpenInput(TT, '../day08.txt');
+  OpenInput(TT, 'day08.txt');
 
   ReadLn(TT, S);
   Q := Pos(':', S);

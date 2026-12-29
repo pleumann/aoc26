@@ -10,7 +10,7 @@ const
   stValid   = 1;    (* Not visited yet *)
   stDone    = 2;    (* Visited in the current ring, still counts as valid *)
 
-  InputFile = '../day06.txt';
+  InputFile = 'day06.txt';
 
 type
   TPiece = record

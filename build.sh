@@ -1,7 +1,8 @@
 #!/bin/bash
 # Builds everything for the ZX Spectrum Next and packs it into aoc26.zip.
 # Needs pasta80 (or set PASTA80=/path/to/pasta80), python3 and zip.
-# Only files named here get into the ZIP, so no puzzle inputs.
+# Puzzle inputs in the folder "inputs" (day01.txt to day12.txt) are included.
+# Use ./build.sh --release to leave them out, they must not be published.
 
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -35,13 +36,32 @@ build movie
 build carols
 
 echo "music"
-python3 music.py --reg "$OUT" > /dev/null
+python3 music.py --reg "$OUT/carols.run" > /dev/null
 
-cp README.txt credits.txt intro.scr intro.l2 day07.py setup.bas "$OUT/"
+cp credits.txt intro.scr intro.l2 "$OUT/movie.run/"
 
+# Sends the solver for day 7 to the Pi Zero
+mkdir "$OUT/setup.run"
+cp setup.bas "$OUT/setup.run/run.bas"
+cp gauss.py "$OUT/setup.run/"
+
+cp README.txt "$OUT/"
 cp LICENSE "$OUT/LICENSE.txt"
+
+INPUTS=
+if [ "${1:-}" != "--release" ]; then
+  for day in 01 02 03 04 05 06 07 08 09 10 11 12; do
+    if [ -f "inputs/day$day.txt" ]; then
+      for dir in "$OUT/day$day"*.run; do cp "inputs/day$day.txt" "$dir/"; done
+      INPUTS="$INPUTS $day"
+    fi
+  done
+fi
 
 rm -f "$ZIP"
 (cd "$TMP" && zip -qrX "$ZIP" aoc26)
 echo
 ls -lh "$ZIP"
+if [ -n "$INPUTS" ]; then
+  echo "Contains your inputs for day$INPUTS, so please do not publish it."
+fi

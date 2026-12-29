@@ -546,7 +546,7 @@ begin
   ShowFrame;
   StartTime := Frames;
 
-  OpenInput(T, '../day11.txt');
+  OpenInput(T, 'day11.txt');
 {$else}
   Assign(T, ParamStr(1));
   Reset(T);

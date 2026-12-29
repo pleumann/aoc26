@@ -14,8 +14,7 @@ second, just as a player on the Next would write them. ay.c turns them into
 sound.
 Without song names, carols.m4a with all songs in a row is made, too, and the
 register values carols.reg for carols.pas: each 128 bytes hold three frames of
-3 * 14 registers, then the number of the song and a free byte. The songs added
-later are in carols2 and carols3.
+3 * 14 registers, then the number of the song and a free byte.
 """
 import math, os, random, re, subprocess, sys, tempfile
 
@@ -119,10 +118,8 @@ SONGS = {
 }
 # Order for the movie. carols.pas knows the titles in the same order
 ORDER = ('jingle', 'jahre', 'deck', 'tannenbaum', 'wish', 'stille', 'rest',
-         'froehliche', 'bleak', 'auld', 'sturm')
-# addition, second file carols2.reg
-ORDER2 = ('greensleeves', 'wenceslas')
-ORDER3 = ('punk',)          # other version for the credits, carols3.reg
+         'froehliche', 'bleak', 'auld', 'sturm',
+         'greensleeves', 'wenceslas', 'punk')
 GAP = 75            # frames of silence between two songs
 
 def parse(text, key):
@@ -393,14 +390,9 @@ if __name__ == '__main__':
         if not reg: subprocess.run(['cc', '-O2', '-o', player, os.path.join(here, 'ay.c'), '-lm'], check=True)
         for name in names:
             sound(player, make(name), os.path.join(out, name + '.m4a'))
-        # the song numbers continue over all files
-        for title, order, first in (('carols', ORDER, 1),
-                                    ('carols2', ORDER2, len(ORDER) + 1),
-                                    ('carols3', ORDER3, len(ORDER + ORDER2) + 1)):
-            if names:
-                break
+        if not names:
             everything, blocks, at = b'', b'', 0
-            for number, name in enumerate(order, first):
+            for number, name in enumerate(ORDER, 1):
                 dump = make(name) + bytes(42 * GAP)
                 dump += bytes(-len(dump) % 126)
                 print('%2d:%04.1f %s' % (at // 60, at % 60, name))
@@ -408,6 +400,6 @@ if __name__ == '__main__':
                 everything += dump
                 for i in range(0, len(dump), 126):
                     blocks += dump[i:i + 126] + bytes((number, 0))
-            with open(os.path.join(out, title + '.reg'), 'wb') as f:
+            with open(os.path.join(out, 'carols.reg'), 'wb') as f:
                 f.write(blocks)
-            if not reg: sound(player, everything, os.path.join(out, title + '.m4a'))
+            if not reg: sound(player, everything, os.path.join(out, 'carols.m4a'))

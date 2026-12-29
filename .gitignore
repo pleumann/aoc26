@@ -9,6 +9,8 @@ local
 
 # Puzzle inputs and examples must not be published
 /day*.txt
+/inputs/*
+!/inputs/README.txt
 
 # Build artifacts
 *.run
@@ -18,7 +20,6 @@ local
 *.o
 /day[0-9][0-9]*
 !/day[0-9][0-9]*.pas
-!/day[0-9][0-9]*.py
 
 # Built by build.sh, published as a release
 /aoc26.zip
