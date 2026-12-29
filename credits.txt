@@ -1,0 +1,60 @@
+ADVENT OF CODE
+2026
+in 8-bit Pascal
+on a ZX Spectrum Next.
+
+
+Puzzles by
+Eric Wastl
+adventofcode.com
+
+
+Solutions by
+Jörg Pleumann
+github.com/pleumann/aoc26
+
+
+Compiler
+PASTA/80 1.00
+github.com/pleumann/pasta80
+
+
+Music
+Traditional carols, played by
+the Next's three AY chips.
+
+
+Day 7 part 2 uses Gaussian
+elimination on the Pi Zero,
+which seemed like an adequate
+Spectrum Next equivalent to Z3,
+Mathematica or other solvers
+commonly used for such puzzles.
+
+
+Day 9 part 2 solution inspired
+by the one from Melissa O'Neill.
+
+
+Claude Code has been a great
+help with writing and debugging
+the code and the visualizations.
+Most of the solutions are my
+own. The exceptions are day 9
+part 2 and the trick that makes
+day 10 part 2 fast enough for
+the Next.
+
+
+Greetings to
+Melissa O'Neill,
+Jari Komppa,
+Peter "Ped" Helcmanovsky,
+and the rest of the
+Spectrum Next Discord.
+
+
+Thanks for watching!
+
+
+See you in December 2027.

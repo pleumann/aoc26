@@ -1,0 +1,27 @@
+.DS_Store
+.vscode
+.github/modernize
+__pycache__
+local
+/lastrun.txt
+/cspect_win.dat
+/pi0
+
+# Puzzle inputs and examples must not be published
+/day*.txt
+
+# Build artifacts
+*.run
+*.bin
+*.com
+*.tap
+*.o
+/day[0-9][0-9]*
+!/day[0-9][0-9]*.pas
+!/day[0-9][0-9]*.py
+
+# Built by build.sh, published as a release
+/aoc26.zip
+
+# Not worth publishing
+/log
